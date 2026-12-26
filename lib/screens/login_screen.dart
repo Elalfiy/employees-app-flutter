@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:employees_app/providers/employees_provider.dart';
 import 'package:employees_app/screens/employees_screen.dart';
+import 'package:employees_app/widgets/demo_account_card.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -49,6 +50,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       Icon(Icons.badge, size: 70, color: color),
                       const SizedBox(height: 8),
                       Text('Employees Management', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color)),
+                      const SizedBox(height: 20),
+                      DemoAccountCard(
+                        onUse: () {
+                          emailCon.text = DemoAccountCard.email;
+                          passCon.text = DemoAccountCard.password;
+                        },
+                      ),
                       const SizedBox(height: 24),
                       TextFormField(
                         controller: emailCon,
